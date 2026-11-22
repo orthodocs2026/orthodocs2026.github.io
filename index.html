@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrthoDocs – Orthodontic Case Manager</title>
+<meta name="description" content="OrthoDocs is a private, offline-first case manager for orthodontists: cases, clinical photos, follow-ups, Before & After comparisons, worklist and encrypted backups.">
+<meta name="theme-color" content="#101F22">
+<link rel="icon" href="assets/logo.png">
+<style>
+@font-face{font-family:'Cairo';src:url('assets/Cairo.ttf') format('truetype');font-weight:200 1000;font-display:swap}
+:root{
+  --bg:#101F22; --bg2:#0B1417; --card:#182F34; --line:#315F68;
+  --cyan:#0DCCF2; --text:#F5F8F8; --dim:#8FB3BA;
+  --green:#34D399; --amber:#FBBF24; --red:#F87171;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg2);color:var(--text);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,20,23,.78);border-bottom:1px solid rgba(49,95,104,.45)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem}
+.brand img{width:34px;height:34px;border-radius:9px}
+.links{display:flex;gap:22px;color:var(--dim);font-weight:600;font-size:.95rem}
+.links a:hover{color:var(--cyan)}
+.lang{border:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-weight:700;padding:5px 14px;border-radius:999px;cursor:pointer}
+.lang:hover{border-color:var(--cyan);color:var(--cyan)}
+@media(max-width:760px){.links{display:none}}
+/* hero */
+.hero{position:relative;padding:84px 0 70px;background:radial-gradient(900px 420px at 80% -10%,rgba(13,204,242,.25),transparent 60%),radial-gradient(700px 400px at 0% 20%,rgba(13,204,242,.10),transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.pill{display:inline-block;border:1px solid rgba(13,204,242,.4);color:var(--cyan);background:rgba(13,204,242,.08);padding:4px 14px;border-radius:999px;font-weight:700;font-size:.85rem;margin-bottom:18px}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.2;font-weight:900;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--cyan)}
+.lead{color:var(--dim);font-size:1.15rem;margin:18px 0 28px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:14px;font-weight:800;font-size:1rem;transition:.2s}
+.btn.primary{background:var(--cyan);color:#06242b;box-shadow:0 8px 30px rgba(13,204,242,.35)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(13,204,242,.5)}
+.btn.ghost{border:1.5px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.badges{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:var(--dim);font-size:.9rem;font-weight:600}
+.badges>span::before{content:"✓ ";color:var(--green)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:50px}}
+/* mock phone/app */
+.mock{background:var(--bg);border:1.5px solid var(--line);border-radius:26px;padding:16px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(13,204,242,.12);max-width:400px;margin-inline:auto;width:100%}
+.mock h4{text-align:center;font-weight:800;margin:4px 0 10px}
+.search{background:var(--card);border:1.5px solid var(--cyan);border-radius:12px;padding:8px 14px;color:var(--dim);font-size:.9rem;margin-bottom:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font-size:.72rem;padding:3px 11px;border-radius:999px;background:var(--card);color:var(--dim);font-weight:700}
+.chip.on{background:var(--cyan);color:#06242b}
+.case{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid rgba(49,95,104,.6);border-radius:14px;padding:11px 14px;margin-bottom:9px}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),#0891b2);display:grid;place-items:center;font-weight:900;color:#06242b;flex-shrink:0}
+.case b{display:block;font-size:.95rem}
+.case small{display:block;color:var(--cyan);font-weight:700;font-size:.72rem}
+.case i{font-style:normal;color:var(--dim);font-size:.7rem}
+.fab{width:46px;height:46px;border-radius:50%;background:var(--cyan);color:#06242b;font-size:1.7rem;font-weight:700;display:grid;place-items:center;margin:10px auto 0;box-shadow:0 0 24px rgba(13,204,242,.6)}
+/* sections */
+section{padding:84px 0}
+section.alt{background:var(--bg)}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:.8rem;text-transform:uppercase}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:900;line-height:1.25;margin:6px 0 12px}
+.sub{color:var(--dim);max-width:640px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;margin-top:40px}
+.card{background:var(--card);border:1px solid rgba(49,95,104,.55);border-radius:20px;padding:26px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 16px 40px rgba(13,204,242,.12)}
+.ico{width:48px;height:48px;border-radius:14px;background:rgba(13,204,242,.12);border:1px solid rgba(13,204,242,.35);display:grid;place-items:center;font-size:1.5rem;margin-bottom:14px}
+.card h3{font-size:1.15rem;font-weight:800;margin-bottom:6px}
+.card p{color:var(--dim);font-size:.96rem}
+/* split showcase */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:10px}
+.split.rev>:first-child{order:2}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:28px}.split.rev>:first-child{order:0}}
+.ticks{list-style:none;margin-top:16px;display:grid;gap:10px}
+.ticks li{color:var(--dim);padding-inline-start:30px;position:relative}
+.ticks li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;width:22px;height:22px;border-radius:50%;background:rgba(52,211,153,.15);color:var(--green);display:grid;place-items:center;font-size:.8rem;font-weight:900}
+.ba{direction:ltr;display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden;position:relative;height:170px;margin-bottom:12px}
+.ba div{display:grid;place-items:center;font-weight:800;font-size:.8rem;letter-spacing:1px}
+.ba .b{background:linear-gradient(135deg,#27474d,#1b3338)}
+.ba .a{background:linear-gradient(135deg,#0e5566,#0b8aa5)}
+.ba::after{content:"";position:absolute;inset-block:0;left:50%;width:3px;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.slider{height:6px;border-radius:6px;background:var(--line);position:relative;margin:6px 4px}
+.slider::after{content:"";position:absolute;left:48%;top:-6px;width:18px;height:18px;border-radius:50%;background:var(--cyan)}
+.tl{position:relative;padding-inline-start:26px;display:grid;gap:12px}
+.tl::before{content:"";position:absolute;inset-inline-start:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .v{background:var(--card);border:1px solid rgba(49,95,104,.6);border-radius:14px;padding:12px 16px;position:relative}
+.tl .v::before{content:"";position:absolute;inset-inline-start:-25px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.tl .v b{font-size:.9rem}.tl .v small{display:block;color:var(--dim);font-size:.78rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border-radius:12px;text-align:center;padding:10px 4px;font-size:.75rem;color:var(--dim)}
+.stat strong{display:block;font-size:1.6rem;line-height:1.2}
+.stat.c strong{color:var(--cyan)}.stat.a strong{color:var(--amber)}.stat.r strong{color:var(--red)}
+.note{background:var(--card);border-inline-start:4px solid var(--red);border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:.85rem}
+.note.ok{border-color:var(--cyan)}
+.note small{display:block;color:var(--dim)}
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:40px}
+.step{counter-increment:s;background:var(--card);border:1px solid rgba(49,95,104,.55);border-radius:20px;padding:24px;position:relative}
+.step::before{content:counter(s,decimal-leading-zero);font-size:2.4rem;font-weight:900;color:var(--cyan);opacity:.9;display:block;line-height:1}
+.step h3{margin:8px 0 4px;font-size:1.1rem}.step p{color:var(--dim);font-size:.94rem}
+/* privacy band */
+.band{background:linear-gradient(135deg,rgba(13,204,242,.16),rgba(13,204,242,.03));border:1px solid rgba(13,204,242,.35);border-radius:26px;padding:44px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+@media(max-width:860px){.band{grid-template-columns:1fr;padding:28px}}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{border:1px solid var(--line);background:var(--bg);padding:8px 16px;border-radius:999px;font-weight:700;font-size:.88rem}
+/* download */
+.dl{text-align:center;background:radial-gradient(600px 300px at 50% 0,rgba(13,204,242,.2),transparent 70%),var(--bg)}
+.dl .cta{justify-content:center;margin-top:26px}
+.dl .sub{margin:0 auto}
+footer{padding:34px 0;border-top:1px solid rgba(49,95,104,.45);color:var(--dim);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a:hover{color:var(--cyan)}
+/* language switching */
+[data-l]{display:none}
+html[lang="en"] [data-l="en"]{display:revert}
+html[lang="ar"] [data-l="ar"]{display:revert}
+html[lang="en"] span[data-l="en"],html[lang="en"] a[data-l="en"]{display:inline}
+html[lang="ar"] span[data-l="ar"],html[lang="ar"] a[data-l="ar"]{display:inline}
+.rise{opacity:0;transform:translateY(24px);transition:.7s}
+.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/logo.png" alt=""> OrthoDocs</a>
+  <div class="links">
+    <a href="#features"><span data-l="en">Features</span><span data-l="ar">المميزات</span></a>
+    <a href="#compare"><span data-l="en">Before &amp; After</span><span data-l="ar">قبل وبعد</span></a>
+    <a href="#worklist"><span data-l="en">Worklist</span><span data-l="ar">قايمة الشغل</span></a>
+    <a href="#privacy"><span data-l="en">Privacy</span><span data-l="ar">الخصوصية</span></a>
+  </div>
+  <button class="lang" id="lang" aria-label="Switch language">العربية</button>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="pill"><span data-l="en">Built for licensed orthodontists</span><span data-l="ar">مصمم لأطباء التقويم</span></span>
+    <h1>
+      <span data-l="en">Every case, photo &amp; follow-up. <em>One private app.</em></span>
+      <span data-l="ar">كل حالاتك وصورك ومتابعاتك. <em>في تطبيق واحد وخاص.</em></span>
+    </h1>
+    <p class="lead">
+      <span data-l="en">OrthoDocs organizes your orthodontic practice: patient cases, clinical photos and X-rays, follow-up timelines, Before &amp; After comparisons and encrypted backups, all working offline.</span>
+      <span data-l="ar">OrthoDocs بينظم عيادتك: حالات المرضى، الصور والأشعة، تايم لاين المتابعات، مقارنات قبل وبعد، ونسخ احتياطية مشفّرة، وكله شغال بدون إنترنت.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#download"><span data-l="en">Get OrthoDocs</span><span data-l="ar">حمّل OrthoDocs</span></a>
+      <a class="btn ghost" href="#features"><span data-l="en">Explore features</span><span data-l="ar">اكتشف المميزات</span></a>
+    </div>
+    <div class="badges">
+      <span><span data-l="en">Works offline</span><span data-l="ar">يعمل بدون إنترنت</span></span>
+      <span><span data-l="en">Data stays on your device</span><span data-l="ar">بياناتك على جهازك</span></span>
+      <span><span data-l="en">Android &amp; Windows</span><span data-l="ar">أندرويد وويندوز</span></span>
+    </div>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <h4>My Cases</h4>
+    <div class="search">🔍 open bite</div>
+    <div class="chips"><span class="chip on">All Cases</span><span class="chip">Active</span><span class="chip">Pending</span><span class="chip">Completed</span></div>
+    <div class="case"><div class="av">S</div><div><b>Sample Patient A</b><small>Class I Crowding</small><i>Fixed Appliance · Last visit today</i></div></div>
+    <div class="case"><div class="av">M</div><div><b>Sample Patient B</b><small>Open bite</small><i>Twin Block · Last visit 12 days ago</i></div></div>
+    <div class="case"><div class="av">R</div><div><b>Sample Patient C</b><small>High canine</small><i>Expansion · Last visit 3 days ago</i></div></div>
+    <div class="fab">+</div>
+  </div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <div class="eyebrow"><span data-l="en">Features</span><span data-l="ar">المميزات</span></div>
+  <h2><span data-l="en">Everything a busy clinic needs</span><span data-l="ar">كل اللي عيادتك محتاجاه</span></h2>
+  <p class="sub"><span data-l="en">From the first consultation to the final retainer visit, document everything in a few taps.</span><span data-l="ar">من أول كشف لحد آخر زيارة، وثّق كل حاجة في كام ضغطة.</span></p>
+  <div class="grid">
+    <div class="card rise"><div class="ico">📋</div><h3><span data-l="en">Fast case entry</span><span data-l="ar">إضافة حالة سريعة</span></h3><p><span data-l="en">Patient name, diagnosis, treatment plan and photos on a single screen. No page hopping.</span><span data-l="ar">اسم المريض والتشخيص وخطة العلاج والصور في شاشة واحدة، من غير تنقل بين صفحات.</span></p></div>
+    <div class="card rise"><div class="ico">💡</div><h3><span data-l="en">Smart suggestions</span><span data-l="ar">اقتراحات ذكية</span></h3><p><span data-l="en">Pick Class I Crowding, Open bite, Twin Block, Fixed Appliance and more from ready lists, then add your own details.</span><span data-l="ar">اختار من قوايم جاهزة زي Class I Crowding وOpen bite وTwin Block، وكمّل بإيدك.</span></p></div>
+    <div class="card rise"><div class="ico">📸</div><h3><span data-l="en">Photos &amp; X-rays</span><span data-l="ar">الصور والأشعة</span></h3><p><span data-l="en">Separate slots for extra-oral, intra-oral and radiographs. Pick files or drag and drop.</span><span data-l="ar">أماكن منفصلة للصور الخارج فموية والداخل فموية والأشعة، بالاختيار أو السحب والإفلات.</span></p></div>
+    <div class="card rise"><div class="ico">📅</div><h3><span data-l="en">Follow-up timeline</span><span data-l="ar">تايم لاين المتابعة</span></h3><p><span data-l="en">Log each visit with date, notes and captioned photos, and see the whole treatment story at a glance.</span><span data-l="ar">سجّل كل زيارة بتاريخها وملاحظاتها وصورها، وشوف قصة العلاج كلها قدامك.</span></p></div>
+    <div class="card rise"><div class="ico">🔍</div><h3><span data-l="en">Instant search</span><span data-l="ar">بحث فوري</span></h3><p><span data-l="en">Who has an open bite? Type it and every matching case appears. Filter by Active, Pending or Completed.</span><span data-l="ar">مين عنده open bite؟ اكتب الكلمة وتطلعلك كل الحالات، وفلتر حسب الحالة.</span></p></div>
+    <div class="card rise"><div class="ico">☁️</div><h3><span data-l="en">Backup &amp; restore</span><span data-l="ar">نسخ احتياطي واسترجاع</span></h3><p><span data-l="en">Automatic daily, weekly or monthly backups, local files, or your own Google Drive. Restore a whole practice or one patient.</span><span data-l="ar">نسخ تلقائي يومي أو أسبوعي أو شهري، محلي أو على Google Drive بتاعك، واسترجع كل العيادة أو مريض واحد.</span></p></div>
+  </div>
+</div></section>
+
+<section class="alt" id="compare"><div class="wrap">
+  <div class="split">
+    <div>
+      <div class="eyebrow"><span data-l="en">Before &amp; After</span><span data-l="ar">قبل وبعد</span></div>
+      <h2><span data-l="en">Show progress, not promises</span><span data-l="ar">وريّ المريض التقدم بالصورة</span></h2>
+      <p class="sub"><span data-l="en">Send any photo to Before &amp; After, pick two, and compare them side by side.</span><span data-l="ar">ابعت أي صورة لقسم قبل وبعد، اختار اتنين، وقارنهم جنب بعض.</span></p>
+      <ul class="ticks">
+        <li><span data-l="en">Slider to sweep between before and after</span><span data-l="ar">سلايدر للتحريك بين قبل وبعد</span></li>
+        <li><span data-l="en">Angle and rotation controls to match the two photos</span><span data-l="ar">ظبط الزاوية والتدوير لحد ما الصورتين يتطابقوا</span></li>
+        <li><span data-l="en">Saved comparisons open full size, ready for the patient</span><span data-l="ar">المقارنات المحفوظة بتتفتح بالحجم الكامل</span></li>
+      </ul>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <h4>Before &amp; After</h4>
+      <div class="ba"><div class="b">BEFORE</div><div class="a">AFTER</div></div>
+      <div class="slider"></div>
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:14px"><span class="chip">Before</span><span class="chip on">✓ After</span></div>
+    </div>
+  </div>
+  <div class="split rev" style="margin-top:80px">
+    <div>
+      <div class="tl" aria-hidden="true">
+        <div class="v"><b>Visit · Nov 17</b><small>Single canine retraction on miniscrew · 4 photos</small></div>
+        <div class="v"><b>Visit · Oct 20</b><small>Aligners checked, elastics adjusted · 2 photos</small></div>
+        <div class="v"><b>Visit · Sep 22</b><small>Bonding completed · 6 photos</small></div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow"><span data-l="en">Follow-ups</span><span data-l="ar">المتابعات</span></div>
+      <h2><span data-l="en">A clear timeline for every patient</span><span data-l="ar">تايم لاين واضح لكل مريض</span></h2>
+      <p class="sub"><span data-l="en">Add a visit in seconds, jump back to any month for past visits, add notes and captions, and send photos straight to Before &amp; After.</span><span data-l="ar">ضيف زيارة في ثواني، ارجع لأي شهر قديم، اكتب ملاحظات وتعليقات، وابعت الصور مباشرة لقبل وبعد.</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="worklist"><div class="wrap"><div class="split">
+  <div>
+    <div class="eyebrow"><span data-l="en">Worklist</span><span data-l="ar">قايمة الشغل</span></div>
+    <h2><span data-l="en">Know your day before the patient walks in</span><span data-l="ar">اعرف يومك قبل ما المريض يدخل</span></h2>
+    <p class="sub"><span data-l="en">See active, due-today and overdue cases at a glance, with priority notes and overdue items in red so nothing slips.</span><span data-l="ar">شوف الحالات الشغالة والمستحقة النهارده والمتأخرة، وملاحظات مهمة، والمتأخر بالأحمر عشان ما يفوتكش.</span></p>
+    <ul class="ticks">
+      <li><span data-l="en">Quick Case Note: broken bracket? Note it in seconds</span><span data-l="ar">ملاحظة سريعة: بركت اتكسر؟ اكتبها في ثواني</span></li>
+      <li><span data-l="en">Last visit, next appointment and progress on each card</span><span data-l="ar">آخر زيارة وميعاد الجاية ونسبة التقدم على كل كارت</span></li>
+    </ul>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <h4>Worklist</h4>
+    <div class="stats"><div class="stat c"><strong>3</strong>Active</div><div class="stat a"><strong>1</strong>Due Today</div><div class="stat r"><strong>1</strong>Overdue</div></div>
+    <div class="note"><b>Sample Patient B</b><small>Overdue · Oct 20 · Broken RL bracket</small></div>
+    <div class="note ok"><b>Sample Patient A</b><small>Due today · Elastics change</small></div>
+  </div>
+</div></div></section>
+
+<section class="alt"><div class="wrap">
+  <div class="eyebrow"><span data-l="en">How it works</span><span data-l="ar">إزاي بيشتغل</span></div>
+  <h2><span data-l="en">From first visit to full record in four steps</span><span data-l="ar">من أول زيارة لملف كامل في أربع خطوات</span></h2>
+  <div class="steps">
+    <div class="step"><h3><span data-l="en">Add the case</span><span data-l="ar">أضف الحالة</span></h3><p><span data-l="en">Name, diagnosis, plan and photos in one screen.</span><span data-l="ar">الاسم والتشخيص والخطة والصور في شاشة واحدة.</span></p></div>
+    <div class="step"><h3><span data-l="en">Log visits</span><span data-l="ar">سجّل الزيارات</span></h3><p><span data-l="en">Notes and photos build a clean timeline.</span><span data-l="ar">الملاحظات والصور بتبني تايم لاين مرتب.</span></p></div>
+    <div class="step"><h3><span data-l="en">Compare progress</span><span data-l="ar">قارن التقدم</span></h3><p><span data-l="en">Before &amp; After side by side with alignment tools.</span><span data-l="ar">قبل وبعد جنب بعض مع أدوات الظبط.</span></p></div>
+    <div class="step"><h3><span data-l="en">Back it up</span><span data-l="ar">احفظ نسخة</span></h3><p><span data-l="en">Local file or your own Google Drive, restore anytime.</span><span data-l="ar">ملف محلي أو Google Drive بتاعك، واسترجع في أي وقت.</span></p></div>
+  </div>
+</div></section>
+
+<section id="privacy"><div class="wrap"><div class="band">
+  <div>
+    <div class="eyebrow"><span data-l="en">Privacy first</span><span data-l="ar">الخصوصية أولًا</span></div>
+    <h2><span data-l="en">Your patients' data never leaves your hands</span><span data-l="ar">بيانات مرضاك مش بتطلع من إيدك</span></h2>
+    <p class="sub"><span data-l="en">Patient records live on your device, not on our servers. Backups are encrypted with your own password, and cloud backup is optional, to your own Google Drive.</span><span data-l="ar">سجلات المرضى على جهازك، مش على سيرفراتنا. النسخ الاحتياطية مشفّرة بباسورد انت اللي بتختاره، والسحابة اختيارية على Google Drive بتاعك.</span></p>
+    <p style="margin-top:14px"><a href="privacy.html" style="color:var(--cyan);font-weight:800"><span data-l="en">Read the privacy policy →</span><span data-l="ar">اقرأ سياسة الخصوصية ←</span></a></p>
+  </div>
+  <div class="tags">
+    <span class="tag">🔒 AES-256-GCM</span><span class="tag">✍️ Ed25519</span><span class="tag">📴 Offline-first</span><span class="tag">🚫 No ads</span><span class="tag">🗝️ Android Keystore</span><span class="tag">☁️ Optional Drive backup</span>
+  </div>
+</div></div></section>
+
+<section class="dl" id="download"><div class="wrap">
+  <div class="eyebrow"><span data-l="en">Get started</span><span data-l="ar">ابدأ</span></div>
+  <h2><span data-l="en">Bring order to your practice today</span><span data-l="ar">نظّم عيادتك النهارده</span></h2>
+  <p class="sub"><span data-l="en">Available for Android and Windows desktop. For licensed medical professionals only.</span><span data-l="ar">متاح لأندرويد وسطح مكتب ويندوز. لأطباء مرخّصين فقط.</span></p>
+  <div class="cta">
+    <!-- TODO: replace # with the real Google Play listing URL -->
+    <a class="btn primary" href="#">▶ Google Play</a>
+    <!-- TODO: replace # with the Windows installer / release URL -->
+    <a class="btn ghost" href="#">🖥 Windows</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© <span id="yr">2026</span> OrthoDocs</span>
+  <span><a href="privacy.html"><span data-l="en">Privacy Policy</span><span data-l="ar">سياسة الخصوصية</span></a></span>
+</div></footer>
+
+<script>
+(function(){
+  var html=document.documentElement,btn=document.getElementById('lang');
+  function set(l){
+    html.lang=l;html.dir=l==='ar'?'rtl':'ltr';
+    btn.textContent=l==='ar'?'English':'العربية';
+    try{localStorage.setItem('od-lang',l)}catch(e){}
+  }
+  var saved=null;try{saved=localStorage.getItem('od-lang')}catch(e){}
+  set(saved||((navigator.language||'').toLowerCase().indexOf('ar')===0?'ar':'en'));
+  btn.addEventListener('click',function(){set(html.lang==='ar'?'en':'ar')});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15}):null;
+  document.querySelectorAll('.rise').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+})();
+</script>
+</body>
+</html>
