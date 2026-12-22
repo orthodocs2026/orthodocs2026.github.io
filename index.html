@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OrthoDocs – Orthodontic Case Manager</title>
-<meta name="description" content="OrthoDocs is a private, offline-first case manager for orthodontists: cases, clinical photos, follow-ups, Before & After comparisons, worklist and encrypted backups.">
+<meta name="description" content="OrthoDocs is a private, offline-first case manager for orthodontists: cases, clinical photos, follow-ups, cephalometric analysis, Before & After comparisons, worklist, printable PDF case reports and backups.">
 <meta name="theme-color" content="#101F22">
 <link rel="icon" href="assets/logo.png">
 <style>
@@ -58,6 +58,75 @@ h1 em{font-style:normal;color:var(--cyan)}
 .case small{display:block;color:var(--cyan);font-weight:700;font-size:.72rem}
 .case i{font-style:normal;color:var(--dim);font-size:.7rem}
 .fab{width:46px;height:46px;border-radius:50%;background:var(--cyan);color:#06242b;font-size:1.7rem;font-weight:700;display:grid;place-items:center;margin:10px auto 0;box-shadow:0 0 24px rgba(13,204,242,.6)}
+/* hero carousel */
+.carousel{max-width:400px;margin-inline:auto;width:100%;outline:none}
+.carousel .mock{direction:ltr;text-align:left;padding:16px 16px 14px}
+.viewport{overflow:hidden;border-radius:14px}
+.track{display:grid}
+.slide{grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(34px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease .05s,transform .45s ease .05s,visibility 0s}
+.slide.out{transform:translateX(-34px)}
+.fl{color:var(--dim);font-size:.72rem;font-weight:700;margin:8px 2px 4px}
+.fv{background:var(--card);border:1px solid rgba(49,95,104,.6);border-radius:11px;padding:8px 12px;font-size:.88rem;font-weight:700}
+.chips.sg{margin:7px 0 0}
+.slots{display:flex;gap:8px;margin:12px 0 4px}
+.slot{width:54px;height:54px;border-radius:12px;background:var(--card);border:1px solid rgba(49,95,104,.6);display:grid;place-items:center;font-size:1.2rem}
+.slot.add{border-style:dashed;color:var(--cyan);font-size:1.5rem;font-weight:700}
+.mbtn{background:var(--cyan);color:#06242b;text-align:center;font-weight:900;border-radius:12px;padding:10px;margin-top:12px;box-shadow:0 0 22px rgba(13,204,242,.35)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ph{aspect-ratio:1;border-radius:12px;position:relative;overflow:hidden;border:1px solid rgba(49,95,104,.6)}
+.ph span{position:absolute;inset-inline:0;bottom:0;background:rgba(11,20,23,.7);font-size:.65rem;font-weight:700;text-align:center;padding:2px}
+.ph::before{content:"";position:absolute;left:50%;top:42%;width:62%;height:26%;transform:translate(-50%,-50%);border-radius:40% 40% 55% 55%;background:linear-gradient(#fff,#d8e6e8);box-shadow:0 0 0 6px rgba(240,138,148,.85)}
+.p1{background:linear-gradient(135deg,#27474d,#16303a)}.p2{background:linear-gradient(135deg,#2c5560,#173540)}.p3{background:linear-gradient(135deg,#243f48,#12282f)}
+.p4{background:linear-gradient(135deg,#31595f,#193a41)}.p5{background:linear-gradient(135deg,#2a4f57,#15333a)}.p6{background:linear-gradient(135deg,#27474d,#1d3a41)}
+.hint{color:var(--dim);font-size:.7rem;text-align:center;margin-top:12px}
+.cap{text-align:center;color:var(--text);font-weight:700;font-size:.98rem;margin-top:16px;min-height:3.2em;padding-inline:8px}
+.cap [data-l]{display:none}
+html[lang="en"] .cap [data-l="en"],html[lang="ar"] .cap [data-l="ar"]{display:inline}
+.ctrl{display:flex;align-items:center;justify-content:center;gap:14px;direction:ltr;margin-top:6px}
+.nb{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--text);font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding-bottom:3px;transition:.2s}
+.nb:hover{border-color:var(--cyan);color:var(--cyan)}
+.dots{display:flex;gap:8px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0;transition:.25s}
+.dots button.on{background:var(--cyan);width:24px;border-radius:6px;box-shadow:0 0 10px rgba(13,204,242,.6)}
+@media(prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}}
+/* PDF report mock */
+.paper{direction:ltr;text-align:left;background:#fff;color:#101F22;border-radius:10px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);font-size:.7rem}
+.paper .hd{background:#101F22;color:#fff;border-radius:8px;padding:12px 14px}
+.paper .hd small{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:.6rem}
+.paper .hd b{display:block;font-size:1.15rem;margin:2px 0 6px}
+.paper .hd hr{border:0;height:2px;width:36px;background:var(--cyan);margin:0 0 7px}
+.paper .hd p{display:flex;gap:8px;color:#fff;font-size:.66rem;line-height:1.5}
+.paper .hd p span{color:#8FA3A8;width:70px;flex-shrink:0;font-size:.56rem;letter-spacing:.5px;text-transform:uppercase;padding-top:1px}
+.paper .sec{border-inline-start:3px solid var(--cyan);padding-inline-start:8px;font-weight:800;font-size:.8rem;margin:12px 0 7px}
+.paper .row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.paper .row.one{grid-template-columns:1fr}
+.paper .row span{aspect-ratio:4/3;border-radius:5px;border:1px solid #d5e3e6;background:linear-gradient(135deg,#9fb9c0,#5f7f88);position:relative;overflow:hidden}
+.paper .row.one span{aspect-ratio:16/7;background:linear-gradient(135deg,#4a5c63,#1f2b30)}
+.paper .row span::before{content:"";position:absolute;left:50%;top:50%;width:46%;height:22%;transform:translate(-50%,-50%);border-radius:40% 40% 55% 55%;background:linear-gradient(#fff,#e1ecee);box-shadow:0 0 0 5px rgba(240,138,148,.8)}
+.paper .row.one span::before{display:none}
+.paper .row.face span{background:linear-gradient(160deg,#c3d6dc,#8eaab3)}
+.paper .row.face span::before{display:none}
+.paper .row.face svg{width:100%;height:100%;display:block}
+.paper .ft{display:flex;justify-content:space-between;border-top:1px solid #d5e3e6;margin-top:10px;padding-top:5px;color:#5B6B70;font-size:.56rem}
+.paper.sm .row span:nth-child(n+3){display:none}
+.pbar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:12px}
+.pbar i{display:block;height:100%;width:100%;background:var(--green)}
+.rep-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+/* ceph */
+.cx{direction:ltr;display:block;width:100%;aspect-ratio:220/215;border-radius:12px;overflow:hidden;border:1px solid rgba(49,95,104,.6)}
+.cx svg{width:100%;height:100%;display:block}
+.cx.sm{max-width:236px;margin-inline:auto}
+.ct{direction:ltr;text-align:left;width:100%;border-collapse:collapse;margin-top:10px;font-size:.74rem;font-weight:700}
+.ct th{color:var(--dim);font-size:.6rem;letter-spacing:1px;text-transform:uppercase;font-weight:800;text-align:left;padding:2px 6px}
+.ct td{padding:4px 6px;border-top:1px solid rgba(49,95,104,.55)}
+.ct th:not(:first-child),.ct td:not(:first-child){text-align:right}
+.ct .ok{color:var(--green)}.ct .hi{color:var(--amber)}
+.paper .ct{margin-top:6px}
+.paper .ct td{border-top-color:#d5e3e6}
+.paper .ct th{color:#5B6B70}
+.paper .ct .ok{color:#047857}.paper .ct .hi{color:#b45309}
+.ceph-sec{background:radial-gradient(700px 420px at 15% 30%,rgba(13,204,242,.14),transparent 65%),var(--bg2);border-block:1px solid rgba(49,95,104,.45)}
 /* sections */
 section{padding:84px 0}
 section.alt{background:var(--bg)}
@@ -125,11 +194,68 @@ html[lang="ar"] span[data-l="ar"],html[lang="ar"] a[data-l="ar"]{display:inline}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="ceph-lat" viewBox="0 0 220 215">
+    <rect width="220" height="215" fill="#121c20"/>
+    <path d="M62 196 Q22 150 30 90 Q42 18 112 16 Q154 18 158 52 Q156 60 160 70 L186 108 Q180 118 168 121 Q178 134 171 144 Q166 150 171 158 Q165 166 164 172 Q172 188 156 199 Q132 208 112 196 L106 214 L62 214Z" fill="#2b3b41" stroke="#56707a" stroke-width="1.5"/>
+    <path d="M45 92 Q52 34 112 31 Q146 34 150 58" fill="none" stroke="#9fb6bd" stroke-width="6" opacity=".45" stroke-linecap="round"/>
+    <path d="M72 92 Q66 130 78 160 L138 195 Q154 196 152 184 Q146 176 149 170 M162 121 L105 122" fill="none" stroke="#b9ccd2" stroke-width="5" opacity=".45" stroke-linecap="round"/>
+    <g stroke="#e8f1f3" stroke-width="6" opacity=".85" stroke-linecap="round"><path d="M149 130 L160 152"/><path d="M144 175 L156 150"/></g>
+    <g stroke="#0DCCF2" stroke-width="1.5" fill="none">
+      <path d="M80 75 L150 60 L155 135"/><path d="M150 60 L148 175"/>
+    </g>
+    <g stroke="#FBBF24" stroke-width="1.3" fill="none">
+      <path d="M162 120 L105 122"/><path d="M78 160 L138 195"/><path d="M160 153 L148 128"/><path d="M156 149 L143 178"/>
+    </g>
+    <path d="M148 75 Q151 77 155 76" stroke="#F87171" stroke-width="2" fill="none"/>
+    <g fill="#34D399" stroke="#0B1417" stroke-width="1">
+      <circle cx="80" cy="75" r="3.2"/><circle cx="150" cy="60" r="3.2"/><circle cx="155" cy="135" r="3.2"/><circle cx="148" cy="175" r="3.2"/><circle cx="162" cy="120" r="3.2"/><circle cx="105" cy="122" r="3.2"/><circle cx="78" cy="160" r="3.2"/><circle cx="138" cy="195" r="3.2"/>
+    </g>
+    <g fill="#F5F8F8" font-size="9" font-weight="700" font-family="Cairo,sans-serif">
+      <text x="68" y="70">S</text><text x="153" y="54">N</text><text x="159" y="139">A</text><text x="135" y="174">B</text><text x="164" y="118">ANS</text><text x="92" y="115">PNS</text><text x="64" y="166">Go</text><text x="135" y="208">Me</text>
+    </g>
+  </symbol>
+  <symbol id="xray-pano" viewBox="0 0 160 70">
+    <rect width="160" height="70" fill="#1d2a2f"/>
+    <path d="M14 8 Q80 78 146 8" stroke="#6f8a93" stroke-width="9" fill="none" opacity=".45" stroke-linecap="round"/>
+    <path d="M22 62 Q80 22 138 62" stroke="#6f8a93" stroke-width="7" fill="none" opacity=".35" stroke-linecap="round"/>
+    <g fill="#e6eef0" opacity=".92">
+      <rect x="34" y="26" width="6" height="11" rx="2.5"/><rect x="44" y="30" width="6" height="12" rx="2.5"/><rect x="54" y="33" width="6" height="13" rx="2.5"/><rect x="64" y="35" width="6" height="14" rx="2.5"/><rect x="74" y="36" width="6" height="14" rx="2.5"/>
+      <rect x="84" y="36" width="6" height="14" rx="2.5"/><rect x="94" y="35" width="6" height="14" rx="2.5"/><rect x="104" y="33" width="6" height="13" rx="2.5"/><rect x="114" y="30" width="6" height="12" rx="2.5"/><rect x="124" y="26" width="6" height="11" rx="2.5"/>
+    </g>
+    <g fill="#c9d8dc" opacity=".8">
+      <rect x="40" y="46" width="6" height="10" rx="2.5"/><rect x="50" y="48" width="6" height="10" rx="2.5"/><rect x="60" y="50" width="6" height="10" rx="2.5"/><rect x="70" y="51" width="6" height="10" rx="2.5"/><rect x="80" y="51" width="6" height="10" rx="2.5"/>
+      <rect x="90" y="50" width="6" height="10" rx="2.5"/><rect x="100" y="48" width="6" height="10" rx="2.5"/><rect x="110" y="46" width="6" height="10" rx="2.5"/>
+    </g>
+  </symbol>
+  <symbol id="face-front" viewBox="0 0 100 100">
+    <path d="M12 100 Q14 77 50 75 Q86 77 88 100Z" fill="#e9f3f5"/>
+    <rect x="43" y="60" width="14" height="20" rx="4" fill="#dcae88"/>
+    <circle cx="30" cy="46" r="4.2" fill="#e8b992"/><circle cx="70" cy="46" r="4.2" fill="#e8b992"/>
+    <ellipse cx="50" cy="45" rx="20" ry="25" fill="#f1c9a5"/>
+    <path d="M29 43 Q27 17 50 16 Q73 17 71 43 Q64 30 50 29 Q36 30 29 43Z" fill="#3b2a20"/>
+    <path d="M37 40 q5 -3 9 0 M54 40 q5 -3 9 0" stroke="#3b2a20" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <circle cx="42.5" cy="46" r="2.1" fill="#1b2b2f"/><circle cx="57.5" cy="46" r="2.1" fill="#1b2b2f"/>
+    <path d="M50 48 q-3.5 8 0 9.5" stroke="#c99672" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M41 62 Q50 70 59 62" stroke="#b5543f" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="face-side" viewBox="0 0 100 100">
+    <path d="M12 100 Q14 77 46 75 Q80 77 88 100Z" fill="#e9f3f5"/>
+    <path d="M42 60 L58 60 L61 80 L40 80Z" fill="#dcae88"/>
+    <path d="M36 38 Q36 17 53 16 Q69 17 69 35 Q70 41 72 46 L78 54 Q73 56 73 58.5 Q75 61 72 63.5 Q73 68 68 70 Q67 75 60 75 Q49 75 44 66 Q36 58 36 38Z" fill="#f1c9a5"/>
+    <path d="M35 42 Q31 15 53 14 Q71 15 69 34 Q60 25 48 30 Q40 34 35 42Z" fill="#3b2a20"/>
+    <ellipse cx="46" cy="46" rx="3.4" ry="5" fill="#e8b992" stroke="#d3a07c" stroke-width="1"/>
+    <path d="M58 36 q4 -2 8 0" stroke="#3b2a20" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <circle cx="62.5" cy="41" r="2" fill="#1b2b2f"/>
+    <path d="M66 64.5 q3 1.2 5.5 0" stroke="#b5543f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </symbol>
+</defs></svg>
 
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="assets/logo.png" alt=""> OrthoDocs</a>
   <div class="links">
     <a href="#features"><span data-l="en">Features</span><span data-l="ar">المميزات</span></a>
+    <a href="#ceph"><span data-l="en">Ceph analysis</span><span data-l="ar">تحليل السيف</span></a>
     <a href="#compare"><span data-l="en">Before &amp; After</span><span data-l="ar">قبل وبعد</span></a>
     <a href="#worklist"><span data-l="en">Worklist</span><span data-l="ar">قايمة الشغل</span></a>
     <a href="#privacy"><span data-l="en">Privacy</span><span data-l="ar">الخصوصية</span></a>
@@ -145,8 +271,8 @@ html[lang="ar"] span[data-l="ar"],html[lang="ar"] a[data-l="ar"]{display:inline}
       <span data-l="ar">كل حالاتك وصورك ومتابعاتك. <em>في تطبيق واحد وخاص.</em></span>
     </h1>
     <p class="lead">
-      <span data-l="en">OrthoDocs organizes your orthodontic practice: patient cases, clinical photos and X-rays, follow-up timelines, Before &amp; After comparisons and encrypted backups, all working offline.</span>
-      <span data-l="ar">OrthoDocs بينظم عيادتك: حالات المرضى، الصور والأشعة، تايم لاين المتابعات، مقارنات قبل وبعد، ونسخ احتياطية مشفّرة، وكله شغال بدون إنترنت.</span>
+      <span data-l="en">OrthoDocs organizes your orthodontic practice: patient cases, clinical photos and X-rays, follow-up timelines, cephalometric analysis, Before &amp; After comparisons and backups, all working offline.</span>
+      <span data-l="ar">OrthoDocs بينظم عيادتك: حالات المرضى، الصور والأشعة، تايم لاين المتابعات، تحليل السيف، مقارنات قبل وبعد، ونسخ احتياطية، وكله شغال بدون إنترنت.</span>
     </p>
     <div class="cta">
       <a class="btn primary" href="#download"><span data-l="en">Get OrthoDocs</span><span data-l="ar">حمّل OrthoDocs</span></a>
@@ -158,14 +284,122 @@ html[lang="ar"] span[data-l="ar"],html[lang="ar"] a[data-l="ar"]{display:inline}
       <span><span data-l="en">Android &amp; Windows</span><span data-l="ar">أندرويد وويندوز</span></span>
     </div>
   </div>
-  <div class="mock" aria-hidden="true">
-    <h4>My Cases</h4>
-    <div class="search">🔍 open bite</div>
-    <div class="chips"><span class="chip on">All Cases</span><span class="chip">Active</span><span class="chip">Pending</span><span class="chip">Completed</span></div>
-    <div class="case"><div class="av">S</div><div><b>Sample Patient A</b><small>Class I Crowding</small><i>Fixed Appliance · Last visit today</i></div></div>
-    <div class="case"><div class="av">M</div><div><b>Sample Patient B</b><small>Open bite</small><i>Twin Block · Last visit 12 days ago</i></div></div>
-    <div class="case"><div class="av">R</div><div><b>Sample Patient C</b><small>High canine</small><i>Expansion · Last visit 3 days ago</i></div></div>
-    <div class="fab">+</div>
+  <div class="carousel" id="car" role="region" aria-roledescription="carousel" aria-label="OrthoDocs app screens" tabindex="0">
+    <div class="mock">
+      <div class="viewport"><div class="track">
+
+        <!-- 1 · My Cases -->
+        <div class="slide on" role="group" aria-roledescription="slide" aria-label="1 / 7">
+          <h4>My Cases</h4>
+          <div class="search">🔍 open bite</div>
+          <div class="chips"><span class="chip on">All Cases</span><span class="chip">Active</span><span class="chip">Pending</span><span class="chip">Completed</span></div>
+          <div class="case"><div class="av">S</div><div><b>Sample Patient A</b><small>Class I Crowding</small><i>Fixed Appliance · Last visit today</i></div></div>
+          <div class="case"><div class="av">M</div><div><b>Sample Patient B</b><small>Open bite</small><i>Twin Block · Last visit 12 days ago</i></div></div>
+          <div class="case"><div class="av">R</div><div><b>Sample Patient C</b><small>High canine</small><i>Expansion · Last visit 3 days ago</i></div></div>
+          <div class="fab">+</div>
+        </div>
+
+        <!-- 2 · New case -->
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 7">
+          <h4>New Case</h4>
+          <div class="fl">Patient Name</div><div class="fv">Sample Patient D</div>
+          <div class="fl">Diagnosis</div>
+          <div class="fv">Class II div 1</div>
+          <div class="chips sg"><span class="chip on">Class I Crowding</span><span class="chip">Open bite</span><span class="chip">Class II div 2</span><span class="chip">Deep bite</span></div>
+          <div class="fl">Treatment Plan</div>
+          <div class="fv">Fixed Appliance + elastics</div>
+          <div class="chips sg"><span class="chip">Twin Block</span><span class="chip on">Fixed Appliance</span><span class="chip">Expansion</span></div>
+          <div class="slots"><span class="slot">📷</span><span class="slot">📷</span><span class="slot">📷</span><span class="slot add">+</span></div>
+          <div class="mbtn">Save Case</div>
+        </div>
+
+        <!-- 3 · Photos & X-rays -->
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 7">
+          <h4>Photos &amp; X-rays</h4>
+          <div class="chips"><span class="chip">Extra-oral</span><span class="chip on">Intra-oral</span><span class="chip">X-rays</span></div>
+          <div class="pgrid">
+            <div class="ph p1"><span>Right</span></div><div class="ph p2"><span>Front</span></div><div class="ph p3"><span>Left</span></div>
+            <div class="ph p4"><span>Upper</span></div><div class="ph p5"><span>Lower</span></div><div class="ph p6"><span>Overjet</span></div>
+          </div>
+          <div class="hint">Pick files or drag &amp; drop · Set a profile photo</div>
+        </div>
+
+        <!-- Ceph analysis -->
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="Ceph analysis">
+          <h4>Ceph Analysis</h4>
+          <div class="chips" style="justify-content:center"><span class="chip">SNA</span><span class="chip">SNB</span><span class="chip on">ANB</span><span class="chip">Wits</span><span class="chip">MMPA</span></div>
+          <div class="cx sm"><svg viewBox="0 0 220 215"><use href="#ceph-lat"/></svg></div>
+          <table class="ct"><tr><th>Measurement</th><th>Mean ± SD</th><th>Result</th></tr>
+              <tr><td>SNA</td><td>82 ± 3°</td><td class="ok">82°</td></tr>
+              <tr><td>SNB</td><td>79 ± 3°</td><td class="ok">77°</td></tr>
+              <tr><td>ANB</td><td>2.3 ± 1.7°</td><td class="hi">5° (+2.7°)</td></tr>
+          </table>
+        </div>
+
+        <!-- 4 · Follow-ups -->
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="4 / 7">
+          <h4>Follow-ups</h4>
+          <div class="tl">
+            <div class="v"><b>Visit · Nov 17</b><small>Single canine retraction on miniscrew · 4 photos</small></div>
+            <div class="v"><b>Visit · Oct 20</b><small>Aligners checked, elastics adjusted · 2 photos</small></div>
+            <div class="v"><b>Visit · Sep 22</b><small>Bonding completed · 6 photos</small></div>
+          </div>
+          <div class="fab">+</div>
+        </div>
+
+        <!-- 5 · Before & After -->
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="5 / 7">
+          <h4>Before &amp; After</h4>
+          <div class="ba"><div class="b">BEFORE</div><div class="a">AFTER</div></div>
+          <div class="slider"></div>
+          <div style="display:flex;justify-content:center;gap:8px;margin-top:14px"><span class="chip">Before</span><span class="chip on">✓ After</span></div>
+          <div class="mbtn" style="margin-top:16px">Save comparison</div>
+        </div>
+
+        <!-- 6 · Worklist -->
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="6 / 7">
+          <h4>Worklist</h4>
+          <div class="stats"><div class="stat c"><strong>3</strong>Active</div><div class="stat a"><strong>1</strong>Due Today</div><div class="stat r"><strong>1</strong>Overdue</div></div>
+          <div class="note"><b>Sample Patient B</b><small>Overdue · Oct 20 · Broken LR bracket</small></div>
+          <div class="note ok"><b>Sample Patient A</b><small>Due today · Elastics change</small></div>
+          <div class="note ok"><b>Sample Patient C</b><small>Next visit · Expansion screw turn</small></div>
+        </div>
+
+        <!-- 7 · Backup -->
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="7 / 7">
+          <h4>Backup &amp; Recovery</h4>
+          <div class="case"><div class="av">💾</div><div><b>Backup now</b><i>To a file or your own Google Drive</i></div></div>
+          <div class="fl">Schedule</div>
+          <div class="chips"><span class="chip on">Daily (Recommended)</span><span class="chip">Weekly</span><span class="chip">Monthly</span></div>
+          <div class="fl">Destination</div>
+          <div class="chips"><span class="chip on">Local file</span><span class="chip">Google Drive</span></div>
+          <div class="case"><div class="av">↺</div><div><b>Restore</b><i>Whole practice or one patient</i></div></div>
+        </div>
+
+        <!-- 8 · PDF case report -->
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="8 / 8">
+          <h4>Case Report</h4>
+          <div class="paper sm">
+            <div class="hd"><small>CASE REPORT</small><b>Sample Patient A</b><hr>
+              <p><span>Case ID</span>OD-0001</p><p><span>Diagnosis</span>Class I Crowding</p><p><span>Treatment plan</span>Fixed Appliance</p></div>
+            <div class="sec">Extra-oral Photos</div>
+            <div class="row face"><span><svg viewBox="0 0 100 100"><use href="#face-front"/></svg></span><span><svg viewBox="0 0 100 100"><use href="#face-side"/></svg></span></div>
+            <div class="ft"><span>OrthoDocs | Generated today</span><span>Page 1 of 3</span></div>
+          </div>
+          <div class="pbar"><i></i></div>
+          <div class="mbtn">PDF Report · Saved ✓</div>
+        </div>
+
+      </div></div>
+    </div>
+    <div class="cap" aria-live="polite">
+      <span data-l="en" id="capEn"></span><span data-l="ar" id="capAr"></span>
+    </div>
+    <div class="ctrl">
+      <button class="nb" id="prev" aria-label="Previous screen">‹</button>
+      <div class="dots" id="dots"></div>
+      <button class="nb" id="next" aria-label="Next screen">›</button>
+    </div>
   </div>
 </div></header>
 
@@ -177,11 +411,38 @@ html[lang="ar"] span[data-l="ar"],html[lang="ar"] a[data-l="ar"]{display:inline}
     <div class="card rise"><div class="ico">📋</div><h3><span data-l="en">Fast case entry</span><span data-l="ar">إضافة حالة سريعة</span></h3><p><span data-l="en">Patient name, diagnosis, treatment plan and photos on a single screen. No page hopping.</span><span data-l="ar">اسم المريض والتشخيص وخطة العلاج والصور في شاشة واحدة، من غير تنقل بين صفحات.</span></p></div>
     <div class="card rise"><div class="ico">💡</div><h3><span data-l="en">Smart suggestions</span><span data-l="ar">اقتراحات ذكية</span></h3><p><span data-l="en">Pick Class I Crowding, Open bite, Twin Block, Fixed Appliance and more from ready lists, then add your own details.</span><span data-l="ar">اختار من قوايم جاهزة زي Class I Crowding وOpen bite وTwin Block، وكمّل بإيدك.</span></p></div>
     <div class="card rise"><div class="ico">📸</div><h3><span data-l="en">Photos &amp; X-rays</span><span data-l="ar">الصور والأشعة</span></h3><p><span data-l="en">Separate slots for extra-oral, intra-oral and radiographs. Pick files or drag and drop.</span><span data-l="ar">أماكن منفصلة للصور الخارج فموية والداخل فموية والأشعة، بالاختيار أو السحب والإفلات.</span></p></div>
+    <div class="card rise"><div class="ico">📐</div><h3><span data-l="en">Ceph analysis</span><span data-l="ar">تحليل السيف</span></h3><p><span data-l="en">Tap the landmarks on a lateral x-ray and get skeletal, dental, vertical and soft-tissue measurements against normal values.</span><span data-l="ar">حدّد النقاط على أشعة السيف الجانبية وخد قياسات الهيكل والأسنان والارتفاع الرأسي والأنسجة الرخوة مقارنة بالقيم الطبيعية.</span></p></div>
     <div class="card rise"><div class="ico">📅</div><h3><span data-l="en">Follow-up timeline</span><span data-l="ar">تايم لاين المتابعة</span></h3><p><span data-l="en">Log each visit with date, notes and captioned photos, and see the whole treatment story at a glance.</span><span data-l="ar">سجّل كل زيارة بتاريخها وملاحظاتها وصورها، وشوف قصة العلاج كلها قدامك.</span></p></div>
     <div class="card rise"><div class="ico">🔍</div><h3><span data-l="en">Instant search</span><span data-l="ar">بحث فوري</span></h3><p><span data-l="en">Who has an open bite? Type it and every matching case appears. Filter by Active, Pending or Completed.</span><span data-l="ar">مين عنده open bite؟ اكتب الكلمة وتطلعلك كل الحالات، وفلتر حسب الحالة.</span></p></div>
     <div class="card rise"><div class="ico">☁️</div><h3><span data-l="en">Backup &amp; restore</span><span data-l="ar">نسخ احتياطي واسترجاع</span></h3><p><span data-l="en">Automatic daily, weekly or monthly backups, local files, or your own Google Drive. Restore a whole practice or one patient.</span><span data-l="ar">نسخ تلقائي يومي أو أسبوعي أو شهري، محلي أو على Google Drive بتاعك، واسترجع كل العيادة أو مريض واحد.</span></p></div>
+    <div class="card rise"><div class="ico">📄</div><h3><span data-l="en">PDF case report</span><span data-l="ar">تقرير حالة PDF</span></h3><p><span data-l="en">Turn any case into a clean, printable PDF with the patient details, photos, X-rays, follow-ups and Before &amp; After collages.</span><span data-l="ar">حوّل أي حالة لتقرير PDF مرتب وجاهز للطباعة، فيه بيانات المريض والصور والأشعة والمتابعات وصور قبل وبعد.</span></p></div>
   </div>
 </div></section>
+
+<section class="ceph-sec" id="ceph"><div class="wrap"><div class="split">
+  <div>
+    <div class="eyebrow"><span data-l="en">Cephalometric analysis</span><span data-l="ar">تحليل السيفالومتري</span></div>
+    <h2><span data-l="en">Ceph analysis right on the x-ray</span><span data-l="ar">حلّل السيف على الأشعة مباشرة</span></h2>
+    <p class="sub"><span data-l="en">Open a lateral x-ray, pick a measurement and tap its points. OrthoDocs draws the lines and calculates the result for you.</span><span data-l="ar">افتح الأشعة الجانبية، اختار القياس واضغط على نقاطه. OrthoDocs بيرسم الخطوط ويحسبلك النتيجة.</span></p>
+    <ul class="ticks">
+      <li><span data-l="en">15 ready measurements: SNA, SNB, ANB, Wits, MMPA, incisor angles, face heights, E-plane and more, plus a free angle</span><span data-l="ar">15 قياس جاهز: SNA وSNB وANB وWits وMMPA وزوايا القواطع وارتفاعات الوش وE-plane وغيرها، وكمان زاوية حرة</span></li>
+      <li><span data-l="en">Every result sits next to its mean ± SD, with the difference shown</span><span data-l="ar">كل نتيجة جنبها المتوسط ± الانحراف المعياري، والفرق ظاهر</span></li>
+      <li><span data-l="en">Set the scale once from the film ruler for millimetre measurements</span><span data-l="ar">ظبط المقياس مرة واحدة من مسطرة الفيلم للقياسات بالملليمتر</span></li>
+      <li><span data-l="en">Saved with the x-ray and printed under it in the PDF report</span><span data-l="ar">بتتحفظ مع الأشعة وبتتطبع تحتها في تقرير الـ PDF</span></li>
+    </ul>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <h4>Ceph Analysis</h4>
+    <div class="cx"><svg viewBox="0 0 220 215"><use href="#ceph-lat"/></svg></div>
+    <table class="ct"><tr><th>Measurement</th><th>Mean ± SD</th><th>Result</th></tr>
+      <tr><td>SNA</td><td>82 ± 3°</td><td class="ok">82°</td></tr>
+              <tr><td>SNB</td><td>79 ± 3°</td><td class="ok">77°</td></tr>
+              <tr><td>ANB</td><td>2.3 ± 1.7°</td><td class="hi">5° (+2.7°)</td></tr>
+      <tr><td>MMPA</td><td>27.3 ± 4.1°</td><td class="ok">31°</td></tr>
+      <tr><td>Interincisal angle</td><td>133 ± 10°</td><td class="ok">130°</td></tr>
+    </table>
+  </div>
+</div></div></section>
 
 <section class="alt" id="compare"><div class="wrap">
   <div class="split">
@@ -231,12 +492,49 @@ html[lang="ar"] span[data-l="ar"],html[lang="ar"] a[data-l="ar"]{display:inline}
   <div class="mock" aria-hidden="true">
     <h4>Worklist</h4>
     <div class="stats"><div class="stat c"><strong>3</strong>Active</div><div class="stat a"><strong>1</strong>Due Today</div><div class="stat r"><strong>1</strong>Overdue</div></div>
-    <div class="note"><b>Sample Patient B</b><small>Overdue · Oct 20 · Broken RL bracket</small></div>
+    <div class="note"><b>Sample Patient B</b><small>Overdue · Oct 20 · Broken LR bracket</small></div>
     <div class="note ok"><b>Sample Patient A</b><small>Due today · Elastics change</small></div>
   </div>
 </div></div></section>
 
-<section class="alt"><div class="wrap">
+<section class="alt" id="report"><div class="wrap"><div class="split rev">
+  <div class="paper" aria-hidden="true" style="max-width:420px;margin-inline:auto;width:100%;font-size:.82rem;padding:18px">
+    <div class="hd"><small>CASE REPORT</small><b>Sample Patient A</b><hr>
+      <p><span>Case ID</span>OD-0001</p><p><span>Status</span>Active</p><p><span>Diagnosis</span>Class I Crowding</p><p><span>Treatment plan</span>Fixed Appliance + elastics</p></div>
+    <div class="sec">Extra-oral Photos</div>
+    <div class="row face"><span><svg viewBox="0 0 100 100"><use href="#face-front"/></svg></span><span><svg viewBox="0 0 100 100"><use href="#face-side"/></svg></span></div>
+    <div class="sec">X-rays</div>
+    <div class="cx" style="max-width:200px;margin-inline:auto"><svg viewBox="0 0 220 215"><use href="#ceph-lat"/></svg></div>
+    <table class="ct"><tr><th>Measurement</th><th>Mean ± SD</th><th>Result</th></tr>
+      <tr><td>SNA</td><td>82 ± 3°</td><td class="ok">82°</td></tr>
+              <tr><td>SNB</td><td>79 ± 3°</td><td class="ok">77°</td></tr>
+              <tr><td>ANB</td><td>2.3 ± 1.7°</td><td class="hi">5° (+2.7°)</td></tr>
+    </table>
+    <div class="sec">Before &amp; After Collages</div>
+    <div class="row"><span></span><span></span></div>
+    <div class="ft"><span>OrthoDocs | Generated today</span><span>Page 1 of 3</span></div>
+  </div>
+  <div>
+    <div class="eyebrow"><span data-l="en">Case report</span><span data-l="ar">تقرير الحالة</span></div>
+    <h2><span data-l="en">A professional PDF report for every case</span><span data-l="ar">تقرير PDF احترافي لكل حالة</span></h2>
+    <p class="sub"><span data-l="en">Open a case, tap the PDF report button, and OrthoDocs builds a ready-to-print document from what you already recorded. Save it wherever you like.</span><span data-l="ar">افتح الحالة، اضغط زرار تقرير PDF، وOrthoDocs يبني لك مستند جاهز للطباعة من اللي سجّلته. واحفظه في المكان اللي تحبه.</span></p>
+    <ul class="ticks">
+      <li><span data-l="en">Patient details up top: case ID, status, diagnosis and treatment plan</span><span data-l="ar">بيانات المريض في الأول: رقم الحالة والحالة والتشخيص وخطة العلاج</span></li>
+      <li><span data-l="en">Organized sections with page numbers and a running header</span><span data-l="ar">أقسام مرتبة مع ترقيم صفحات وعنوان ثابت</span></li>
+      <li><span data-l="en">Ceph measurements printed as a table under the x-ray</span><span data-l="ar">قياسات السيف بتتطبع في جدول تحت الأشعة</span></li>
+      <li><span data-l="en">Photos are optimized, so the file stays light but sharp when printed</span><span data-l="ar">الصور بتتظبط، فالملف يفضل خفيف وواضح في الطباعة</span></li>
+    </ul>
+    <div class="rep-tags">
+      <span class="chip on"><span data-l="en">Extra-oral</span><span data-l="ar">خارج فموية</span></span>
+      <span class="chip"><span data-l="en">X-rays</span><span data-l="ar">أشعة</span></span>
+      <span class="chip"><span data-l="en">Intra-oral</span><span data-l="ar">داخل فموية</span></span>
+      <span class="chip"><span data-l="en">Follow-ups</span><span data-l="ar">متابعات</span></span>
+      <span class="chip"><span data-l="en">Before &amp; After</span><span data-l="ar">قبل وبعد</span></span>
+    </div>
+  </div>
+</div></div></section>
+
+<section><div class="wrap">
   <div class="eyebrow"><span data-l="en">How it works</span><span data-l="ar">إزاي بيشتغل</span></div>
   <h2><span data-l="en">From first visit to full record in four steps</span><span data-l="ar">من أول زيارة لملف كامل في أربع خطوات</span></h2>
   <div class="steps">
@@ -251,11 +549,11 @@ html[lang="ar"] span[data-l="ar"],html[lang="ar"] a[data-l="ar"]{display:inline}
   <div>
     <div class="eyebrow"><span data-l="en">Privacy first</span><span data-l="ar">الخصوصية أولًا</span></div>
     <h2><span data-l="en">Your patients' data never leaves your hands</span><span data-l="ar">بيانات مرضاك مش بتطلع من إيدك</span></h2>
-    <p class="sub"><span data-l="en">Patient records live on your device, not on our servers. Backups are encrypted with your own password, and cloud backup is optional, to your own Google Drive.</span><span data-l="ar">سجلات المرضى على جهازك، مش على سيرفراتنا. النسخ الاحتياطية مشفّرة بباسورد انت اللي بتختاره، والسحابة اختيارية على Google Drive بتاعك.</span></p>
+    <p class="sub"><span data-l="en">Patient records live on your device, not on our servers. Backups go where you choose, and cloud backup is optional, to your own Google Drive.</span><span data-l="ar">سجلات المرضى على جهازك، مش على سيرفراتنا. النسخ الاحتياطية بتتحفظ في المكان اللي تختاره، والسحابة اختيارية على Google Drive بتاعك.</span></p>
     <p style="margin-top:14px"><a href="privacy.html" style="color:var(--cyan);font-weight:800"><span data-l="en">Read the privacy policy →</span><span data-l="ar">اقرأ سياسة الخصوصية ←</span></a></p>
   </div>
   <div class="tags">
-    <span class="tag">🔒 AES-256-GCM</span><span class="tag">✍️ Ed25519</span><span class="tag">📴 Offline-first</span><span class="tag">🚫 No ads</span><span class="tag">🗝️ Android Keystore</span><span class="tag">☁️ Optional Drive backup</span>
+    <span class="tag">✍️ Ed25519</span><span class="tag">📴 Offline-first</span><span class="tag">🚫 No ads</span><span class="tag">🗝️ Android Keystore</span><span class="tag">☁️ Optional Drive backup</span>
   </div>
 </div></div></section>
 
@@ -264,8 +562,8 @@ html[lang="ar"] span[data-l="ar"],html[lang="ar"] a[data-l="ar"]{display:inline}
   <h2><span data-l="en">Bring order to your practice today</span><span data-l="ar">نظّم عيادتك النهارده</span></h2>
   <p class="sub"><span data-l="en">Available for Android and Windows desktop. For licensed medical professionals only.</span><span data-l="ar">متاح لأندرويد وسطح مكتب ويندوز. لأطباء مرخّصين فقط.</span></p>
   <div class="cta">
-    <!-- TODO: replace # with the real Google Play listing URL -->
-    <a class="btn primary" href="#">▶ Google Play</a>
+    <!-- TODO: replace # with the Android download URL (APK or store listing) -->
+    <a class="btn primary" href="#">▶ Android</a>
     <!-- TODO: replace # with the Windows installer / release URL -->
     <a class="btn ghost" href="#">🖥 Windows</a>
   </div>
@@ -290,6 +588,56 @@ html[lang="ar"] span[data-l="ar"],html[lang="ar"] a[data-l="ar"]{display:inline}
   document.getElementById('yr').textContent=new Date().getFullYear();
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15}):null;
   document.querySelectorAll('.rise').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+
+  /* hero carousel */
+  var car=document.getElementById('car');
+  if(car){
+    var slides=[].slice.call(car.querySelectorAll('.slide')),dotsEl=document.getElementById('dots'),
+        capEn=document.getElementById('capEn'),capAr=document.getElementById('capAr'),
+        caps=[
+          ['Every case in one list, with instant search and filters','كل حالاتك في قايمة واحدة، مع بحث فوري وفلاتر'],
+          ['Add a case in seconds: diagnosis and plan from ready lists','أضف حالة في ثواني: تشخيص وخطة من قوايم جاهزة'],
+          ['Extra-oral, intra-oral photos and X-rays in separate slots','صور خارج فموية وداخل فموية وأشعة في أماكن منفصلة'],
+          ['Tap the landmarks, get the angles against normal values','حدّد النقاط واعرف الزوايا مقارنة بالقيم الطبيعية'],
+          ['A clear follow-up timeline for every patient','تايم لاين متابعة واضح لكل مريض'],
+          ['Before & After side by side, with a slider','قبل وبعد جنب بعض، مع سلايدر'],
+          ['Know your day: due today and overdue at a glance','اعرف يومك: المستحق والمتأخر قدامك'],
+          ['Back up and restore anytime','نسخ احتياطي واسترجاع في أي وقت'],
+          ['One tap turns a case into a PDF report','بضغطة واحدة الحالة تتحول لتقرير PDF']
+        ],
+        cur=0,timer=null,paused=false,
+        reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    slides.forEach(function(s,i){
+      s.setAttribute('aria-label',(i+1)+' / '+slides.length);
+      var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Go to screen '+(i+1));
+      b.addEventListener('click',function(){go(i,true)});dotsEl.appendChild(b);
+    });
+    var dots=[].slice.call(dotsEl.children);
+    function go(n,user){
+      n=(n+slides.length)%slides.length;
+      slides.forEach(function(s,i){s.classList.toggle('on',i===n);s.classList.toggle('out',i<n)});
+      dots.forEach(function(d,i){d.classList.toggle('on',i===n)});
+      capEn.textContent=caps[n][0];capAr.textContent=caps[n][1];cur=n;
+      if(user)restart();
+    }
+    function restart(){clearInterval(timer);if(!reduce)timer=setInterval(function(){if(!paused)go(cur+1)},4500)}
+    document.getElementById('prev').addEventListener('click',function(){go(cur-1,true)});
+    document.getElementById('next').addEventListener('click',function(){go(cur+1,true)});
+    car.addEventListener('mouseenter',function(){paused=true});
+    car.addEventListener('mouseleave',function(){paused=false});
+    car.addEventListener('focusin',function(){paused=true});
+    car.addEventListener('focusout',function(){paused=false});
+    car.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){go(cur+1,true)}else if(e.key==='ArrowLeft'){go(cur-1,true)}
+    });
+    var sx=null;
+    car.addEventListener('pointerdown',function(e){sx=e.clientX});
+    car.addEventListener('pointerup',function(e){
+      if(sx===null)return;var dx=e.clientX-sx;sx=null;
+      if(Math.abs(dx)>40)go(dx<0?cur+1:cur-1,true);
+    });
+    go(0);restart();
+  }
 })();
 </script>
 </body>
