@@ -193,7 +193,7 @@ footer a:hover{color:var(--cyan)}
 .plan .btn{justify-content:center;margin-top:auto}
 .refnote{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.45);color:var(--green);border-radius:12px;padding:8px 14px;font-weight:800;font-size:.92rem}
 .refnote code{font-family:inherit;direction:ltr;unicode-bidi:isolate}
-.hasref [data-noref],html:not(.hasref) [data-ref]{display:none!important}
+.hasref [data-noref],html:not(.hasref) [data-ref],html:not(.badref) [data-badref]{display:none!important}
 .inst{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:40px}
 .inst .card ol{padding-inline-start:20px;display:grid;gap:10px;color:var(--dim)}
 .inst .card ol b{color:var(--text)}
@@ -590,6 +590,7 @@ html[lang="ar"] span[data-l="ar"],html[lang="ar"] a[data-l="ar"]{display:inline}
       <div class="amount" data-noref><span data-l="en">EGP 7,000</span><span data-l="ar">٧٠٠٠ ج</span><small><span data-l="en">one time</span><span data-l="ar">مرة واحدة</span></small></div>
       <div class="amount" data-ref><s><span data-l="en">EGP 7,000</span><span data-l="ar">٧٠٠٠ ج</span></s><span data-l="en">EGP 6,000</span><span data-l="ar">٦٠٠٠ ج</span><small><span data-l="en">one time</span><span data-l="ar">مرة واحدة</span></small></div>
       <div class="refnote" data-ref><span data-l="en">Referral discount applied: <code class="code"></code></span><span data-l="ar">خصم الإحالة اتفعّل: <code class="code"></code></span></div>
+      <p style="color:var(--dim)" data-badref><span data-l="en">This referral code was not found. Check the link you were sent.</span><span data-l="ar">كود الإحالة ده مش موجود. راجع اللينك اللي اتبعتلك.</span></p>
       <p style="color:var(--dim)" data-noref><span data-l="en">EGP 6,000 with a referral code.</span><span data-l="ar">٦٠٠٠ ج بكود إحالة.</span></p>
       <ul class="ticks" style="margin-top:0">
         <li><span data-l="en">Android phone and Windows PC, both included</span><span data-l="ar">موبايل أندرويد وكمبيوتر ويندوز، الاتنين</span></li>
@@ -656,8 +657,18 @@ html[lang="ar"] span[data-l="ar"],html[lang="ar"] a[data-l="ar"]{display:inline}
     code=/^[A-Za-z0-9_-]{2,24}$/.test(code)?code.toUpperCase():'';
     if(code){
       try{localStorage.setItem('od-ref',code)}catch(e){}
-      html.classList.add('hasref');
       [].forEach.call(document.querySelectorAll('.code'),function(el){el.textContent=code});
+      /* The discount shows only for a code that exists. The key is the public one. */
+      var key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN1c2F1bXZ3ZHBrZ2FlcnBmcnlxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA2Mjc2NzEsImV4cCI6MjA4NjIwMzY3MX0.U2l1ekp67qw3iZuSZYhNMiM6e4Ifj57781n4a944_V4';
+      fetch('https://susaumvwdpkgaerpfryq.supabase.co/rest/v1/rpc/check_referral_code',{
+        method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
+        body:JSON.stringify({p_code:code})
+      }).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(found){
+        if(found===true){html.classList.add('hasref');return}
+        html.classList.add('badref');
+        code='';fill();
+        try{localStorage.removeItem('od-ref')}catch(e){}
+      }).catch(function(){/* offline: no discount shown, the code still goes in the message */});
     }
     var msg={
       contact:['Hello, I would like to ask about OrthoDocs.','أهلاً، عايز أسأل عن OrthoDocs.'],
