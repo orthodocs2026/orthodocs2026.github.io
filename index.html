@@ -130,6 +130,7 @@ html[lang="en"] .cap [data-l="en"],html[lang="ar"] .cap [data-l="ar"]{display:in
 /* sections */
 section{padding:84px 0}
 section.alt{background:var(--bg)}
+.tour video{display:block;width:100%;aspect-ratio:16/9;margin-top:32px;border-radius:20px;border:1px solid rgba(49,95,104,.55);background:#0b1517;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:.8rem;text-transform:uppercase}
 h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:900;line-height:1.25;margin:6px 0 12px}
 .sub{color:var(--dim);max-width:640px;font-size:1.05rem}
@@ -270,6 +271,7 @@ html[lang="ar"] span[data-l="ar"],html[lang="ar"] a[data-l="ar"]{display:inline}
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="assets/logo.png" alt=""> OrthoDocs</a>
   <div class="links">
+    <a href="#video"><span data-l="en">Video</span><span data-l="ar">الفيديو</span></a>
     <a href="#features"><span data-l="en">Features</span><span data-l="ar">المميزات</span></a>
     <a href="#ceph"><span data-l="en">Ceph analysis</span><span data-l="ar">تحليل السيف</span></a>
     <a href="#compare"><span data-l="en">Before &amp; After</span><span data-l="ar">قبل وبعد</span></a>
@@ -293,6 +295,7 @@ html[lang="ar"] span[data-l="ar"],html[lang="ar"] a[data-l="ar"]{display:inline}
     </p>
     <div class="cta">
       <a class="btn primary" href="#download"><span data-l="en">Get OrthoDocs</span><span data-l="ar">حمّل OrthoDocs</span></a>
+      <a class="btn ghost" href="#video"><span data-l="en">▶ Watch the video</span><span data-l="ar">▶ شاهد الفيديو</span></a>
       <a class="btn ghost" href="#features"><span data-l="en">Explore features</span><span data-l="ar">اكتشف المميزات</span></a>
     </div>
     <div class="badges">
@@ -419,6 +422,16 @@ html[lang="ar"] span[data-l="ar"],html[lang="ar"] a[data-l="ar"]{display:inline}
     </div>
   </div>
 </div></header>
+
+<section class="alt tour" id="video"><div class="wrap">
+  <div class="eyebrow"><span data-l="en">Walkthrough</span><span data-l="ar">جولة في البرنامج</span></div>
+  <h2><span data-l="en">See OrthoDocs in two minutes</span><span data-l="ar">شوف OrthoDocs في دقيقتين</span></h2>
+  <p class="sub"><span data-l="en">A full case from the first photo to the PDF report, on the real app. Narrated in Arabic.</span><span data-l="ar">حالة كاملة من أول صورة لحد تقرير PDF، من جوه البرنامج نفسه.</span></p>
+  <video controls preload="none" playsinline poster="assets/walkthrough-poster.jpg">
+    <source src="assets/walkthrough.mp4" type="video/mp4">
+    <a href="assets/walkthrough.mp4">Download the video</a>
+  </video>
+</div></section>
 
 <section id="features"><div class="wrap">
   <div class="eyebrow"><span data-l="en">Features</span><span data-l="ar">المميزات</span></div>
